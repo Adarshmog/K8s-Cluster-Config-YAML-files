@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sboot-config-deploy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sboot-config
+  template:
+    metadata:
+      labels:
+        app: sboot-config
+    spec:
+      containers:
+      - name: sboot-config-container
+        image: adarsh011/sboot-micro:latest
+        ports:
+        - containerPort: 8091
+        env:
+        - name: APP_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: APP_NAME
+        - name: APP_ENV
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: APP_ENV
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: app-secret
+              key: DB_USER
+        - name: DB_PASS
+          valueFrom:
+            secretKeyRef:
+              name: app-secret
+              key: DB_PASS
+

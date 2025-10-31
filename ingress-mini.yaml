@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: adarsh-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx
+  rules:
+  - http:
+      paths:
+      - path: /demo1/api/v1/projects
+        pathType: Prefix
+        backend:
+          service:
+            name: demo-deploy
+            port:
+              number: 80
+      - path: /env
+        pathType: Prefix
+        backend:
+          service:
+            name: sbbot-deploy
+            port:
+              number: 8091
+      - path: /health
+        pathType: Prefix
+        backend:
+          service:
+            name: sboot-deploy
+            port:
+              number: 8091
+

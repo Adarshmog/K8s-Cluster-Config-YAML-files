@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: sboot
+  name: sboot
+  namespace: maxi
+spec:
+  containers:
+  - image: adarsh011/demo1
+    name: sboot
+    ports:
+    - containerPort: 8080
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}

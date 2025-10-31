@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sboot-probe-deploy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sboot-probe
+  template:
+    metadata:
+      labels:
+        app: sboot-probe
+    spec:
+      containers:
+      - name: sboot-probe-container
+        image: adarsh011/sboot-micro:latest   # replace with your own image
+        ports:
+        - containerPort: 8091
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8091
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /env
+            port: 8091
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        startupProbe:
+          httpGet:
+            path: /health
+            port: 8091
+          failureThreshold: 30
+          periodSeconds: 5
+
